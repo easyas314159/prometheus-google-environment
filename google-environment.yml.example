@@ -1,0 +1,19 @@
+address: ":80" # [GEE_ADDRESS] Interface and port to bind to
+api-key: "[API_KEY]" # [GEE_API_KEY] Your google maps API key
+
+air-quality:
+  max_calls_per_month: 5000 # [GEE_AIR_QUALITY_MAX_CALLS_PER_MONTH] Maximum number of API calls to make per month
+  min_poll_rate: 10m # [GEE_AIR_QUALITY_MIN_POLL_RATE] The fastest rate the API will be polled
+
+pollen:
+  max_calls_per_month: 5000 # [GEE_POLLEN_MAX_CALLS_PER_MONTH] Maximum number of API calls to make per month
+  min_poll_rate: 10m # [GEE_POLLEN_MIN_POLL_RATE] The fastest rate the API will be polled
+
+weather:
+  max_calls_per_month: 10000 # [GEE_WEATHER_MAX_CALLS_PER_MONTH] Maximum number of API calls to make per month
+  min_poll_rate: 5m # [GEE_WEATHER_MIN_POLL_RATE] The fastest rate the API will be polled
+
+stations:
+  - name: vancouver # Unique nme that Will be used to populate the station metric label
+    latitude: 49.260833 # Latitude of station
+    longitude: -123.113889 # Longitude of station

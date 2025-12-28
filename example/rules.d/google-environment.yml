@@ -1,0 +1,69 @@
+groups:
+# WHO has guidelines you could use to set alerts
+# See: https://www.who.int/news-room/feature-stories/detail/what-are-the-who-air-quality-guidelines
+- name: Air Quality
+  rules:
+  - alert: AQI Moderate
+    expr: us_epa_aqi > 40
+    labels:
+      severity: warning
+    annotations:
+      summary: "AQI > 40 Pollutant {{ $labels.pollutant }}"
+  - alert: AQI Unhealthy for Sensitve Groups
+    expr: us_epa_aqi > 100
+    labels:
+      severity: page
+    annotations:
+      summary: "AQI > 100 Pollutant {{ $labels.pollutant }}"
+  - alert: AQI Unhealthy
+    expr: us_epa_aqi > 150
+    labels:
+      severity: page
+    annotations:
+      summary: "AQI > 150 Pollutant {{ $labels.pollutant }}"
+  - alert: AQI Very Unhealthy
+    expr: us_epa_aqi > 200
+    labels:
+      severity: page
+    annotations:
+      summary: "AQI > 200 Pollutant {{ $labels.pollutant }}"
+  - alert: AQI Hazardous
+    expr: us_epa_aqi > 300
+    labels:
+      severity: page
+    annotations:
+      summary: "AQI > 300 Pollutant {{ $labels.pollutant }}"
+
+- name: Wind
+  rules:
+  - alert: HighWindSpeed
+    expr: googlemaps_weather_wind_spped >= 60
+  - alert: HighWindGusts
+    expr: googlemaps_weather_wind_gust >= 60
+
+- name: Temperature
+  rules:
+  - alert: HighWetBulbTemperature
+    expr: googlemaps_weather_heat_index >= 30
+  - alert: HeatWarning
+    expr: googlemaps_weather_temperature >= 30
+  - alert: ColdWarning
+    expr: googlemaps_weather_temperature <= -30
+  - alert: RunAirConditioner
+    expr: predict_linear(googlemaps_weather_feels_like[1h], 900) > 25
+    for: 10m
+
+- name: UV Index
+  rules:
+  - alert: HighUVIndex
+    expr: googlemaps_weather_uv_index > 5
+# - name: Weather Conditions
+#   rules:
+#     - alert: Thunderstorm
+#       expr: googlemaps_weather_weather{code=~"2.."}
+#     - alert: Drizzle
+#       expr: googlemaps_weather_weather{code=~"3.."}
+#     - alert: Rain
+#       expr: googlemaps_weather_weather{code=~"5.."}
+#     - alert: Snow
+#       expr: googlemaps_weather_weather{code=~"6.."}
